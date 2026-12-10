@@ -1,12 +1,12 @@
-# FitCompass v4
+# FitCompass v6
 
 A static, iPhone-friendly fitness and nutrition tracker. Data is stored locally in the browser on this device.
 
 ## Update an existing GitHub Pages installation
-1. Download and extract `FitCompass_iPhone_App_v4.zip`.
+1. Download and extract `FitCompass_iPhone_App_v6.zip`.
 2. In your existing `fitcompass` GitHub repository, replace `index.html`, `sw.js`, and `manifest.webmanifest` with the files from this folder (keep them at the repository root).
 3. Commit the changes.
-4. Open the same GitHub Pages URL in Safari. Refresh after the deployment completes. If the old version remains visible, close the app and reopen it after a minute; the service worker cache is versioned as v4.
+4. Open the same GitHub Pages URL in Safari. Refresh after the deployment completes. If the old version remains visible, close the app and reopen it after a minute; the service worker cache is versioned as v6.
 
 Do not clear Safari website data or delete the app's local data while updating. Your profile and logs remain in the browser's local storage when you keep using the same website origin and browser context. Export your data periodically from Profile.
 
@@ -18,3 +18,12 @@ Do not clear Safari website data or delete the app's local data while updating. 
 
 ## Install on iPhone
 Open the GitHub Pages URL in Safari → Share → Add to Home Screen.
+
+## v5 changes
+- Exercise-specific set/rep prescriptions: lower-rep strength work for major compound lifts, moderate reps for unilateral movements, higher reps for accessories and calves, and timed holds/carries for isometric or carry exercises.
+- Swapping or adding an exercise now uses the new exercise's own prescription instead of inheriting a generic set/rep target.
+
+
+## v6 changes
+- Major compound lifts now suggest 4 sets of 5 reps. Other exercise categories retain their exercise-specific prescriptions.
+- Added a seven-day Monday–Sunday star tracker on the homepage. A day earns a gold star when at least one strength exercise is logged and total food calories are within 15% above or below the daily calorie target. The display automatically rolls over each Monday and is calculated from existing daily logs.
