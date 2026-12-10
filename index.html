@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="FitCompass">
 <link rel="manifest" href="manifest.webmanifest">
-<title>FitCompass</title>
+<title>FitCompass v3</title>
 <style>
 :root{--bg:#f4f5f0;--card:#fff;--ink:#1b2922;--muted:#69766f;--line:#e1e6df;--accent:#315c48;--soft:#e9f0e9;--orange:#c77b45;--danger:#a84b43}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
@@ -38,6 +38,7 @@ form .primary{width:100%;margin-top:14px}
 .exercise label{font-size:10px}.exercise input{padding:9px;min-height:38px}
 .empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
 .smallbtn{font-size:12px;padding:7px 9px!important}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(82px + env(safe-area-inset-bottom));background:#18241f;color:#fff;padding:13px 16px;border-radius:12px;box-shadow:0 6px 24px #0003;z-index:20;display:none;font-weight:600;text-align:center}#toast.show{display:block}.greeting{font-size:22px;font-weight:700;margin:4px 0 12px}
 hr{border:0;border-top:1px solid var(--line);margin:13px 0}
 @media(min-width:600px){main{padding:22px}.grid.three{grid-template-columns:repeat(3,1fr)}}
 </style>
@@ -46,7 +47,7 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0}
 <header><div class="eyebrow">Your training, in context</div><h1>FitCompass</h1><p>A personal training and nutrition journal that learns from your logs.</p></header>
 <main>
 <section id="dashboard" class="page active">
- <div class="row" style="margin:3px 0 12px"><h2>Today</h2><span class="muted" id="today"></span></div>
+ <div id="greeting" class="greeting">Good morning!</div><div class="row" style="margin:3px 0 12px"><h2>Today</h2><span class="muted" id="today"></span></div>
  <div class="grid">
   <div class="stat"><small>Calories eaten</small><strong id="dashCal">0</strong><small id="calGoal">Set a target in Profile</small></div>
   <div class="stat"><small>Protein</small><strong id="dashProtein">0 g</strong><small id="proteinGoal">Set a target in Profile</small></div>
@@ -66,7 +67,7 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0}
  <button class="primary" style="width:100%;margin-top:12px" onclick="makeWorkout()">Suggest workout</button><div id="workout" style="margin-top:12px"></div><hr><div class="row"><h3>Weekly training outline</h3><button class="secondary smallbtn" onclick="makeWeek()">Build my week</button></div><div id="weekPlan" class="muted">Build a flexible week using your recent activity log.</div></div>
  <div class="card"><div class="row"><h3>Log a lift</h3><span class="muted">Save actual performance</span></div>
  <form id="liftForm">
- <label>Exercise</label><input id="liftName" placeholder="e.g. Barbell bench press" required>
+ <label>Exercise from workout library / your history</label><select id="liftExercise"><option value="">Choose an exercise…</option></select><label>Or enter a custom exercise</label><input id="liftCustomName" placeholder="Optional custom exercise name">
  <div class="grid"><div><label>Weight (lb)</label><input id="liftWeight" type="number" min="0" step="0.5" required></div><div><label>Reps per set</label><input id="liftReps" type="number" min="1" required></div></div>
  <div class="grid"><div><label>Sets completed</label><input id="liftSets" type="number" min="1" value="3" required></div><div><label>Effort (RPE 1–10)</label><input id="liftRpe" type="number" min="1" max="10" placeholder="Optional"></div></div>
  <label>Notes</label><input id="liftNotes" placeholder="Optional">
@@ -110,6 +111,7 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0}
  <h2>Your profile</h2>
  <div class="card"><h3>Personal details & goals</h3><p class="muted">Saved on this device. You can edit these any time.</p>
  <form id="profileForm">
+ <label>Your name</label><input id="profileName" autocomplete="name" placeholder="What should FitCompass call you?">
  <div class="grid"><div><label>Age</label><input id="age" type="number" min="13" max="110"></div><div><label>Sex used for energy estimate</label><select id="sex"><option value="">Prefer not to say</option><option value="female">Female</option><option value="male">Male</option></select></div><div><label>Height (inches)</label><input id="height" type="number" min="36" max="96" step="0.1"></div><div><label>Current weight (lb)</label><input id="bodyWeight" type="number" min="50" max="800" step="0.1"></div></div>
  <label>Primary goal</label><select id="goal"><option>Build strength</option><option>Build muscle</option><option>Improve climbing performance</option><option>Improve endurance</option><option>Lose body fat</option><option>General fitness</option></select>
  <label>Daily calorie target</label><input id="calorieTarget" type="number" min="800" max="6000" placeholder="Optional — set your own target">
@@ -117,9 +119,10 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0}
  <label>Training preferences / limitations</label><textarea id="preferences" placeholder="e.g. climbing 2–3 days/week, avoid heavy deadlifts, available equipment..."></textarea>
  <button class="primary">Save profile</button></form>
  <div id="estimate" class="muted" style="margin-top:12px"></div></div>
- <div class="card"><h3>Data & privacy</h3><p class="muted">Your entries are stored in this browser on this iPhone. This starter version does not sync to other devices or connect to Apple Health.</p><button class="secondary" onclick="exportData()">Export my data (JSON)</button> <button class="danger" onclick="clearData()">Erase all app data</button></div>
+ <div class="card"><h3>Data & privacy</h3><p class="muted">Your entries are stored in this browser on this iPhone. Data is tied to this exact website address and browser; opening a different GitHub Pages URL or using a different browser may show an empty profile. Export a backup regularly.</p><button class="secondary" onclick="exportData()">Export my data (JSON)</button> <button class="danger" onclick="clearData()">Erase all app data</button></div>
 </section>
 </main>
+<div id="toast" role="status" aria-live="polite"></div>
 <nav>
  <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>Home</button>
  <button data-page="strength" onclick="showPage('strength')"><span>🏋</span>Lift</button>
@@ -132,10 +135,21 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0}
 const KEY='fitcompass_v1';
 const FOOD_DB=[['Egg, 2 large',140,12,1,10],['Greek yogurt, plain nonfat (170g)',100,17,6,0],['Chicken breast, cooked (4 oz)',187,35,0,4],['Firm tofu (150g)',216,23,5,13],['Cooked rice (1 cup)',205,4,45,0],['Black beans (1/2 cup)',114,8,20,0.5],['Rolled oats, dry (1/2 cup)',150,5,27,3],['Whey protein (1 scoop)',120,24,3,1.5],['Cottage cheese 2% (1/2 cup)',90,12,5,2.5],['Almonds (1 oz)',164,6,6,14],['Whole wheat tortilla (1 medium)',130,5,22,3.5],['Apple (1 medium)',95,0.5,25,0]];
 const METS={'Running':7.5,'Cycling':6.8,'Hiking':6.0,'Rock climbing':7.5,'Bouldering':7.5,'Aerial arts':5.0,'Yoga':2.5,'Walking':3.3,'Weightlifting':3.5,'Other':3.5};
+const EXERCISE_LIBRARY=['Goblet squat','Dumbbell bench press','Single-leg Romanian deadlift','Assisted or weighted pull-up','Pull-up','Dumbbell shoulder press','One-arm dumbbell row','Bulgarian split squat','Hip thrust','Step-up','Bench press','Incline dumbbell press','Lateral raise','Face pull','Dumbbell curl','Dead bug','Side plank','Pallof press','Reverse crunch'];
 const blank={profile:{},lifts:[],activities:[],foods:[],weights:[]};
+let migrationNote='';
 let db=load();
-function load(){try{return {...blank,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(blank)}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function load(){
+  const candidates=[KEY,'fitcompass_v2','fitcompass','fitnessTracker','fitness-tracker'];
+  let found=null,foundKey='';
+  for(const k of candidates){try{const raw=localStorage.getItem(k);if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object'&&(parsed.profile||parsed.lifts||parsed.activities)){found=parsed;foundKey=k;break;}}}catch(e){}}
+  // Also inspect other FitCompass-named local keys to recover earlier prototype versions.
+  if(!found){for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/fitcompass/i.test(k)){try{const parsed=JSON.parse(localStorage.getItem(k));if(parsed&&typeof parsed==='object'&&(parsed.profile||parsed.lifts||parsed.activities)){found=parsed;foundKey=k;break;}}catch(e){}}}}
+  if(found){migrationNote=foundKey!==KEY?'Recovered existing data from an earlier FitCompass storage key.':'';const merged={...blank,...found};merged.profile={...(found.profile||{})};merged.lifts=Array.isArray(found.lifts)?found.lifts:[];merged.activities=Array.isArray(found.activities)?found.activities:[];merged.foods=Array.isArray(found.foods)?found.foods:[];merged.weights=Array.isArray(found.weights)?found.weights:[];try{localStorage.setItem(KEY,JSON.stringify(merged));}catch(e){}return merged;}
+  return structuredClone(blank);
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));render();}catch(e){showToast('Could not save: device storage may be full. Export your data.');}} 
+function showToast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
 function today(){return new Date().toISOString().slice(0,10)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo(0,0);render()}
@@ -146,6 +160,7 @@ function activityBurn(x){let p=db.profile,kg=(Number(p.bodyWeight)||70)/2.20462;
 function weekAgo(){let d=new Date();d.setDate(d.getDate()-6);return d.toISOString().slice(0,10)}
 function render(){
  const p=db.profile, foods=todayFoods(),cal=sum(foods,'calories'),prot=sum(foods,'protein'),carb=sum(foods,'carbs'),fat=sum(foods,'fat'),burn=sum(todayActs(),'burn');
+ document.getElementById('greeting').textContent=`${greeting()}, ${p.name||'athlete'}!`;
  document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
  document.getElementById('dashCal').textContent=Math.round(cal);document.getElementById('dashProtein').textContent=prot+' g';document.getElementById('calGoal').textContent=p.calorieTarget?`of ${p.calorieTarget} kcal`:'Set a target in Profile';document.getElementById('proteinGoal').textContent=p.proteinTarget?`of ${p.proteinTarget} g`:'Set a target in Profile';
  document.getElementById('dashBurn').textContent=burn;document.getElementById('dashActivities').textContent=todayActs().length;document.getElementById('dashLifts').textContent=db.lifts.filter(x=>x.date===today()).length;
@@ -163,7 +178,7 @@ function render(){
  const last7=db.activities.filter(x=>x.date>=weekAgo()),climbs=last7.filter(x=>['Rock climbing','Bouldering'].includes(x.type));document.getElementById('activityStats').innerHTML=`<div class="item">Last 7 days: <b>${last7.length}</b> activities · <b>${climbs.length}</b> climbing sessions · <b>${sum(last7,'burn')}</b> estimated activity kcal</div>`;
  document.getElementById('mealIdeas').innerHTML=mealSuggestions(p,cal,prot,carb,fat);
  const qf=document.getElementById('quickFood');if(qf&&!qf.options.length)qf.innerHTML=FOOD_DB.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join('');
- updateEstimate();fillProfile();
+ updateEstimate();fillProfile();populateExerciseSelect();
 }
 function liftHTML(x){return `<div class="item"><div class="row"><b>${esc(x.name)}</b><span>${x.weight} lb</span></div><div class="muted">${x.date} · ${x.sets} sets × ${x.reps} reps${x.rpe?' · RPE '+x.rpe:''}${x.notes?' · '+esc(x.notes):''}</div></div>`}
 function activityHTML(x){return `<div class="item"><div class="row"><b>${esc(x.type)}</b><span>${x.duration} min · ~${x.burn||0} kcal</span></div><div class="muted">${x.date}${x.distance?' · '+x.distance+' mi':''}${x.elevation?' · '+x.elevation+' ft gain':''}${x.grade?' · '+esc(x.grade):''}${x.effort?' · '+x.effort:''}${x.notes?' · '+esc(x.notes):''}</div></div>`}
@@ -171,7 +186,10 @@ function macroSplit(p,c,f){let parts=[p*4,c*4,f*9],total=parts.reduce((a,b)=>a+b
 function quickAddFood(){let f=FOOD_DB[Number(document.getElementById('quickFood').value)];if(!f)return;db.foods.push({name:f[0],calories:f[1],protein:f[2],carbs:f[3],fat:f[4],date:today()});save();}
 
 function mealSuggestions(p,cal,prot,carb,fat){let rem=Math.max(0,(Number(p.proteinTarget)||120)-prot),remCal=Math.max(0,(Number(p.calorieTarget)||2200)-cal),remCarb=Math.max(0,(Number(p.carbTarget)||220)-carb),remFat=Math.max(0,(Number(p.fatTarget)||65)-fat);let ideas=[['Greek yogurt bowl','Greek yogurt, berries and nuts',300,25,30,8],['Chicken & rice bowl','Chicken, rice, roasted vegetables',500,42,55,12],['Tofu edamame stir-fry','Tofu, edamame, vegetables and rice',520,32,62,17],['Egg and cottage cheese wrap','Eggs, cottage cheese, spinach in a tortilla',390,31,35,14],['Tuna and white bean salad','Tuna, white beans, greens and toast',430,38,42,10]];return `<p class="muted">Remaining targets: ~${Math.round(remCal)} kcal · ${Math.round(rem)}g protein · ${Math.round(remCarb)}g carbs · ${Math.round(remFat)}g fat. Meal values are estimates; verify portions and labels.</p>`+ideas.sort((a,b)=>Math.abs(a[3]-Math.min(rem,45))+Math.abs(a[2]-Math.min(remCal,500))/30-Math.abs(b[3]-Math.min(rem,45))-Math.abs(b[2]-Math.min(remCal,500))/30).slice(0,3).map(x=>`<div class="item"><b>${x[0]}</b><div class="muted">${x[1]}</div><div class="muted">Approx. ${x[2]} kcal · ${x[3]}g protein · ${x[4]}g carbs · ${x[5]}g fat</div></div>`).join('')}
-function fillProfile(){let ids=['age','sex','height','bodyWeight','goal','calorieTarget','proteinTarget','carbTarget','fatTarget','fiberTarget','preferences'];ids.forEach(id=>{let el=document.getElementById(id);if(el&&document.activeElement!==el&&pval(id)!==undefined)el.value=pval(id)})}
+function fillProfile(){let ids=['profileName','age','sex','height','bodyWeight','goal','calorieTarget','proteinTarget','carbTarget','fatTarget','fiberTarget','preferences'];ids.forEach(id=>{let el=document.getElementById(id);if(el&&document.activeElement!==el&&pval(id)!==undefined)el.value=pval(id)})}
+function greeting(){const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
+function populateExerciseSelect(){const el=document.getElementById('liftExercise');if(!el)return;const current=el.value;const names=[...new Set([...EXERCISE_LIBRARY,...db.lifts.map(x=>x.name).filter(Boolean)])].sort((a,b)=>a.localeCompare(b));el.innerHTML='<option value="">Choose an exercise…</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');if(names.includes(current))el.value=current;}
+function selectLiftExercise(name,weight='',reps='',sets=''){const sel=document.getElementById('liftExercise');const custom=document.getElementById('liftCustomName');if([...sel.options].some(o=>o.value===name))sel.value=name;else{sel.value='';custom.value=name;}const latest=db.lifts.filter(x=>x.name.toLowerCase()===name.toLowerCase()).slice(-1)[0];document.getElementById('liftWeight').value=weight!==''?weight:(latest?latest.weight:'');document.getElementById('liftReps').value=reps!==''?reps:(latest?latest.reps:'');document.getElementById('liftSets').value=sets!==''?sets:(latest?latest.sets:3);}
 function pval(id){return db.profile[id]}
 function updateEstimate(){let p=db.profile,el=document.getElementById('estimate');if(p.age&&p.height&&p.bodyWeight&&p.sex){let kg=p.bodyWeight/2.20462,cm=p.height*2.54,bmr=10*kg+6.25*cm-5*p.age+(p.sex==='male'?5:-161);el.textContent=`Estimated resting energy (Mifflin–St Jeor): about ${Math.round(bmr)} kcal/day. This is not a calorie target; actual needs depend on activity and individual factors.`}else el.textContent='Enter age, height, weight and sex to see an optional resting-energy estimate.'}
 function makeWorkout(){let focus=document.getElementById('focus').value;let pool={
@@ -184,15 +202,17 @@ function makeWorkout(){let focus=document.getElementById('focus').value;let pool
 let recent=db.activities.filter(x=>x.date>=weekAgo()),recentClimbs=recent.filter(x=>['Rock climbing','Bouldering'].includes(x.type)).length,yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);let yday=yesterday.toISOString().slice(0,10),climbedYesterday=db.activities.some(x=>x.date===yday&&['Rock climbing','Bouldering'].includes(x.type));
 if(focus==='Pull'&&climbedYesterday){document.getElementById('workout').innerHTML='<p><b>Consider postponing this pull session.</b> You logged climbing yesterday. Try lower body, core or rest today, depending on how your fingers, elbows and shoulders feel.</p>';return;}
 let items=pool[focus].map(a=>{let past=db.lifts.filter(x=>x.name.toLowerCase()===a[0].toLowerCase());let last=past[past.length-1],w=last?Number(last.weight):0,target=w?`${w} lb (repeat as baseline)`:'Choose a conservative starting load',advice='';if(last&&last.rpe&&Number(last.rpe)<=8&&Number(last.reps)>=a[2]&&Number(last.sets)>=a[1]){let inc=w===0?0:(w<50?2.5: w<150?2.5:5);target=`${(w+inc).toFixed(inc%1?1:0)} lb`;advice='Last logged set met target at RPE ≤8; small increase suggested.';}else if(last&&last.rpe&&Number(last.rpe)>=9){advice='Last effort was very hard; repeat or reduce load until reps are smooth.';}else if(last){advice='Repeat last load and aim for clean reps; record RPE to improve future suggestions.';}return {name:a[0],sets:a[1],reps:a[2],target,last,advice}});
-document.getElementById('workout').innerHTML=items.map(x=>`<div class="item"><div class="row"><b>${x.name}</b><span class="pill">${x.sets} × ${x.reps}</span></div><div class="muted">Suggested starting load: ${x.target}${x.last?' · last logged '+x.last.date:''}</div>${x.advice?`<div class="muted">${x.advice}</div>`:''}</div>`).join('')+`<p class="muted">Recovery context: ${recentClimbs} climbing sessions in the last 7 days${climbedYesterday?'; you climbed yesterday':''}. Use a load that leaves 2–3 good reps in reserve. These are conservative prompts, not a substitute for coaching or pain-aware judgment.</p>`;
+document.getElementById('workout').innerHTML=items.map(x=>`<div class="item"><div class="row"><b>${esc(x.name)}</b><span class="pill">${x.sets} × ${x.reps}</span></div><div class="muted">Suggested starting load: ${x.target}</div>${x.last?`<div class="muted">Your last: ${x.last.weight} lb × ${x.last.reps} reps × ${x.last.sets} sets (${x.last.date})</div>`:'<div class="muted">No previous performance logged for this exercise yet.</div>'}${x.advice?`<div class="muted">${x.advice}</div>`:''}<button type="button" class="secondary smallbtn" style="margin-top:8px" data-use-exercise="${esc(x.name)}" data-use-weight="${x.target.match(/^[0-9.]+/)?.[0]||''}" data-use-reps="${x.reps}" data-use-sets="${x.sets}">Use in lift log</button></div>`).join('')+`<p class="muted">Recovery context: ${recentClimbs} climbing sessions in the last 7 days${climbedYesterday?'; you climbed yesterday':''}. Use a load that leaves 2–3 good reps in reserve. These are conservative prompts, not a substitute for coaching or pain-aware judgment.</p>`;
 }
 function makeWeek(){let recent=db.activities.filter(x=>x.date>=weekAgo()),climbs=recent.filter(x=>['Rock climbing','Bouldering'].includes(x.type)).length,goal=db.profile.goal||'General fitness';let plan=[['Mon','Strength: lower body + core'],['Tue','Rock climbing or technique session'],['Wed','Strength: push + trunk'],['Thu','Easy aerobic work, mobility or rest'],['Fri','Climbing or skill session'],['Sat','Strength: full body (reduce pulling volume if climbing was hard)'],['Sun','Rest, walk or gentle recovery']];if(climbs>=3){plan=[['Mon','Lower-body strength + core'],['Tue','Climbing (technique; manage intensity)'],['Wed','Rest or easy aerobic session'],['Thu','Push-focused strength'],['Fri','Climbing if recovered'],['Sat','Optional short full-body strength; skip if fatigued'],['Sun','Rest / mobility']];}if(goal.includes('endurance')){plan[0][1]='Strength: full body, moderate volume';plan[3][1]='Easy run or ride';}document.getElementById('weekPlan').innerHTML=`<p class="muted">Flexible outline based on ${climbs} climbing sessions logged in the last 7 days. Move days around; avoid stacking hard sessions when recovery is poor.</p>`+plan.map(d=>`<div class="item row"><b>${d[0]}</b><span style="text-align:right">${d[1]}</span></div>`).join('');}
-document.getElementById('liftForm').addEventListener('submit',e=>{e.preventDefault();db.lifts.push({name:document.getElementById('liftName').value.trim(),weight:+liftWeight.value,reps:+liftReps.value,sets:+liftSets.value,rpe:liftRpe.value,notes:liftNotes.value,date:today(),created:Date.now()});e.target.reset();liftSets.value=3;save();});
-document.getElementById('activityForm').addEventListener('submit',e=>{e.preventDefault();let item={type:activityType.value,duration:+activityDuration.value,distance:+activityDistance.value||0,elevation:+activityElevation.value||0,grade:activityGrade.value,effort:activityEffort.value,notes:activityNotes.value,date:today(),created:Date.now()};item.burn=activityBurn(item);db.activities.push(item);e.target.reset();save();alert(`Saved. Estimated activity energy: about ${item.burn} kcal. This is a rough estimate, not a measured value.`);});
-document.getElementById('foodForm').addEventListener('submit',e=>{e.preventDefault();db.foods.push({name:foodName.value.trim(),calories:+foodCalories.value,protein:+foodProtein.value,carbs:+foodCarbs.value,fat:+foodFat.value,date:today()});e.target.reset();save();});
+document.getElementById('liftExercise').addEventListener('change',e=>{if(e.target.value){document.getElementById('liftCustomName').value='';selectLiftExercise(e.target.value);}});
+document.getElementById('workout').addEventListener('click',e=>{const b=e.target.closest('[data-use-exercise]');if(!b)return;selectLiftExercise(b.dataset.useExercise,b.dataset.useWeight,b.dataset.useReps,b.dataset.useSets);showToast(`${b.dataset.useExercise} loaded into your lift log.`);document.getElementById('liftForm').scrollIntoView({behavior:'smooth',block:'center'});});
+document.getElementById('liftForm').addEventListener('submit',e=>{e.preventDefault();const name=(document.getElementById('liftCustomName').value.trim()||document.getElementById('liftExercise').value).trim();if(!name){showToast('Choose an exercise or enter a custom name.');return;}db.lifts.push({name,weight:+liftWeight.value,reps:+liftReps.value,sets:+liftSets.value,rpe:liftRpe.value,notes:liftNotes.value,date:today(),created:Date.now()});e.target.reset();liftSets.value=3;save();showToast(`${name} saved successfully.`);});
+document.getElementById('activityForm').addEventListener('submit',e=>{e.preventDefault();let item={type:activityType.value,duration:+activityDuration.value,distance:+activityDistance.value||0,elevation:+activityElevation.value||0,grade:activityGrade.value,effort:activityEffort.value,notes:activityNotes.value,date:today(),created:Date.now()};item.burn=activityBurn(item);db.activities.push(item);e.target.reset();save();showToast(`Activity saved. Estimated exercise burn: ~${item.burn} kcal.`);});
+document.getElementById('foodForm').addEventListener('submit',e=>{e.preventDefault();db.foods.push({name:foodName.value.trim(),calories:+foodCalories.value,protein:+foodProtein.value,carbs:+foodCarbs.value,fat:+foodFat.value,date:today()});e.target.reset();save();showToast('Food entry saved.');});
 document.getElementById('weightDate').value=today();
-document.getElementById('weightForm').addEventListener('submit',e=>{e.preventDefault();db.weights.push({weight:+weightValue.value,date:weightDate.value});save();});
-document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault();['age','sex','height','bodyWeight','goal','calorieTarget','proteinTarget','carbTarget','fatTarget','fiberTarget','preferences'].forEach(id=>db.profile[id]=document.getElementById(id).value);save();alert('Profile saved on this device.');});
+document.getElementById('weightForm').addEventListener('submit',e=>{e.preventDefault();db.weights.push({weight:+weightValue.value,date:weightDate.value});save();showToast('Weigh-in saved.');});
+document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault();['profileName','age','sex','height','bodyWeight','goal','calorieTarget','proteinTarget','carbTarget','fatTarget','fiberTarget','preferences'].forEach(id=>db.profile[id]=document.getElementById(id).value);save();showToast('Profile saved successfully on this iPhone.');});
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fitcompass-data.json';a.click();URL.revokeObjectURL(a.href)}
 function clearData(){if(confirm('Erase all FitCompass data stored in this browser? This cannot be undone.')){localStorage.removeItem(KEY);db=structuredClone(blank);render();}}
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
