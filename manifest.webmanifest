@@ -1,0 +1,9 @@
+{
+  "name": "FitCompass Fitness & Nutrition",
+  "short_name": "FitCompass",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f0",
+  "theme_color": "#18241f",
+  "description": "Personal training, activity and nutrition tracker"
+}
