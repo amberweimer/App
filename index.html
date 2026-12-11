@@ -3,24 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#18241f">
+<meta name="theme-color" content="#10243a">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="icon" type="image/png" href="icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="FitCompass">
 <link rel="manifest" href="manifest.webmanifest">
-<title>FitCompass v7</title>
+<title>FitCompass v8</title>
 <style>
-:root{--bg:#f3f6fa;--card:#fff;--ink:#17283f;--muted:#66758a;--line:#dce4ed;--accent:#167f83;--soft:#e5f3f2;--orange:#e58b55;--danger:#b84e59}
+:root{--bg:#f2f5f8;--card:#fff;--ink:#142b43;--muted:#64758a;--line:#d9e2eb;--accent:#087f83;--soft:#e5f4f2;--orange:#e7a83e;--danger:#b84e59}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
-header{background:#17283f;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 20px}
-header .eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#9bd8d2}header h1{font-size:27px;margin:5px 0 2px}header p{margin:0;color:#d2dce8;font-size:13px}
+header{background:linear-gradient(135deg,#10243a,#17445a);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 20px}
+header h1{display:flex;align-items:center;gap:10px}header h1:before{content:"";display:inline-block;width:34px;height:34px;background:url(icon-512.png) center/cover;border-radius:9px;box-shadow:0 2px 8px #0003}header .eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#9bd8d2}header h1{font-size:27px;margin:5px 0 2px}header p{margin:0;color:#d2dce8;font-size:13px}
 main{max-width:760px;margin:auto;padding:16px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}
 nav button{border:0;background:none;color:var(--muted);font-size:10px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:55px}
 nav button span{font-size:20px}nav button.active{color:var(--accent);font-weight:700}
 .page{display:none}.page.active{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:13px;box-shadow:0 3px 12px #17283f0c}
-h2{font-size:19px;margin:4px 0 12px}h3{font-size:15px;margin:0 0 8px}
+h2{font-size:20px;margin:4px 0 12px;letter-spacing:-.02em}h3{font-size:15px;margin:0 0 8px}
 .muted{color:var(--muted);font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .stat{background:var(--soft);padding:12px;border-radius:12px}.stat strong{display:block;font-size:22px;margin-top:4px}.stat small{color:var(--muted)}
 label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
@@ -30,7 +32,7 @@ button.secondary{background:var(--soft);color:var(--accent);border:1px solid #d6
 button.danger{background:#faeeec;color:var(--danger);border:0;border-radius:9px;padding:8px 10px}
 button:disabled{opacity:.45}
 form .primary{width:100%;margin-top:14px}
-.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.meal-group{margin:14px 0}.meal-group h3{color:var(--accent);margin:15px 0 5px;font-size:16px}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
 .pill{font-size:11px;border-radius:20px;background:var(--soft);color:var(--accent);padding:5px 8px}
 .macrobar{height:8px;background:#e7edf3;border-radius:10px;overflow:hidden;margin:7px 0 3px}.macrobar i{display:block;height:100%;background:var(--accent);border-radius:10px}
 .exercise{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
@@ -79,26 +81,26 @@ hr{border:0;border-top:1px solid var(--line);margin:13px 0}.small{padding:6px 10
 <section id="activity" class="page">
  <h2>Activity tracker</h2>
  <div class="card"><h3>Log an activity</h3><form id="activityForm">
- <label>Activity type</label><select id="activityType"><option>Rock climbing</option><option>Bouldering</option><option>Running</option><option>Cycling</option><option>Hiking</option><option>Aerial arts</option><option>Yoga</option><option>Calisthenics</option><option>Walking</option><option>Weightlifting</option><option>Other</option></select>
+ <label>Activity date</label><input id="activityLogDate" type="date" required><label>Activity type</label><select id="activityType"><option>Rock climbing</option><option>Bouldering</option><option>Running</option><option>Cycling</option><option>Hiking</option><option>Aerial arts</option><option>Yoga</option><option>Calisthenics</option><option>Walking</option><option>Weightlifting</option><option>Other</option></select>
  <div class="grid"><div><label>Duration (minutes)</label><input id="activityDuration" type="number" min="1" required></div><div><label>Distance (miles, optional)</label><input id="activityDistance" type="number" min="0" step="0.1"></div></div>
  <div class="grid"><div><label>Elevation gain (ft)</label><input id="activityElevation" type="number" min="0"></div><div><label>Climbing grade / route count</label><input id="activityGrade" placeholder="e.g. 5.11a / 6 routes"></div></div>
  <p class="muted">Climbing estimates account for rest between routes; a typical two-hour gym session is estimated as a whole-session average, not continuous climbing.</p><label>Effort</label><select id="activityEffort"><option value="moderate">Moderate</option><option value="easy">Easy</option><option value="hard">Hard / vigorous</option></select>
  <label>Notes</label><textarea id="activityNotes" placeholder="Routes, terrain, effort, conditions..."></textarea>
  <button class="primary">Save activity</button></form></div>
- <div class="card"><h3>Activity history</h3><div id="activityHistory" class="muted">No activities logged yet.</div></div>
+ <div class="card"><div class="row"><h3>Activity log</h3><span class="muted">Choose any date</span></div><label>View / edit date</label><input id="activityHistoryDate" type="date"><div id="activityHistory" class="muted">No activities logged yet.</div></div>
 </section>
 
 <section id="nutrition" class="page">
  <h2>Nutrition</h2>
- <div class="card"><div class="row"><h3>Today's intake</h3><span class="muted" id="foodDate"></span></div><div class="grid three">
+ <div class="card"><div class="row"><h3>Selected day intake</h3><span class="muted" id="foodDate"></span></div><div class="grid three">
  <div class="stat"><small>Calories</small><strong id="foodCal">0</strong></div><div class="stat"><small>Protein</small><strong id="foodP">0 g</strong></div><div class="stat"><small>Carbs / Fat</small><strong id="foodCF" style="font-size:17px">0 / 0 g</strong></div></div></div>
  <div class="card"><h3>Log food or a meal</h3><form id="foodForm">
- <label>Favorite meal (optional)</label><select id="favoriteMeal" onchange="selectFavoriteMeal()"><option value="">Choose a saved favorite…</option></select><label>Food / meal name</label><input id="foodName" placeholder="e.g. Greek yogurt, eggs and toast" required>
+ <label>Log date</label><input id="foodLogDate" type="date" required><label>Favorite meal (optional)</label><select id="favoriteMeal" onchange="selectFavoriteMeal()"><option value="">Choose a saved favorite…</option></select><label>Food / meal name</label><input id="foodName" placeholder="e.g. Greek yogurt, eggs and toast" required>
  <div class="grid"><div><label>Calories</label><input id="foodCalories" type="number" min="0" required></div><div><label>Protein (g)</label><input id="foodProtein" type="number" min="0" required></div><div><label>Carbs (g)</label><input id="foodCarbs" type="number" min="0" required></div><div><label>Fat (g)</label><input id="foodFat" type="number" min="0" required></div></div>
- <button class="primary">Add to today's log</button><button type="button" class="secondary" onclick="saveCurrentFavorite()">☆ Save as favorite</button></form></div>
+ <button class="primary">Save meal to selected date</button><button type="button" class="secondary" onclick="saveCurrentFavorite()">☆ Save as favorite</button></form></div>
  <div class="card"><h3>Quick-add food library</h3><p class="muted">Common serving estimates. Check labels and serving sizes; this is not a comprehensive branded food database.</p><div class="grid"><div><label>Choose food</label><select id="quickFood"></select></div><div style="align-self:end"><button class="secondary" style="width:100%" onclick="quickAddFood()">Add serving</button></div></div></div>
  <div class="card"><div class="row"><h3>Meal ideas</h3><span class="pill">Macro-friendly</span></div><div id="mealIdeas"></div></div>
- <div class="card"><h3>Today's food log</h3><div id="foodHistory" class="muted">No food logged yet.</div></div>
+ <div class="card"><div class="row"><h3>Food log</h3><span class="muted">Choose any date</span></div><label>View / edit date</label><input id="foodHistoryDate" type="date"><div id="foodHistory" class="muted">No food logged yet.</div></div>
 </section>
 
 <section id="progress" class="page">
@@ -153,6 +155,8 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(db));render();}catch
 function showToast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
 function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function today(){return dateKey(new Date())}
+function selectedFoodDate(){return document.getElementById('foodHistoryDate')?.value||today()}
+function selectedActivityDate(){return document.getElementById('activityHistoryDate')?.value||today()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo(0,0);render()}
 function sum(arr,key){return arr.reduce((a,x)=>a+(Number(x[key])||0),0)}
@@ -162,16 +166,18 @@ function activityBurn(x){let p=db.profile,kg=(Number(p.bodyWeight)||125)/2.20462
 function weekAgo(){let d=new Date();d.setDate(d.getDate()-6);return dateKey(d)}
 function render(){
  const p=db.profile, foods=todayFoods(),cal=sum(foods,'calories'),prot=sum(foods,'protein'),carb=sum(foods,'carbs'),fat=sum(foods,'fat'),burn=sum(todayActs(),'burn');
- document.getElementById('greeting').textContent=`${greeting()}, ${p.name||'athlete'}!`;
+ document.getElementById('greeting').textContent=`${greeting()}, ${p.name?.trim()||'there'}!`;
  document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
  renderWeeklyStars();
  document.getElementById('dashCal').textContent=Math.round(cal);document.getElementById('dashProtein').textContent=prot+' g';document.getElementById('calGoal').textContent=p.calorieTarget?`of ${p.calorieTarget} kcal`:'Set a target in Profile';document.getElementById('proteinGoal').textContent=p.proteinTarget?`of ${p.proteinTarget} g`:'Set a target in Profile';
  document.getElementById('dashBurn').textContent=burn;document.getElementById('dashActivities').textContent=todayActs().length;document.getElementById('dashLifts').textContent=db.lifts.filter(x=>x.date===today()).length;
  document.getElementById('macroProgress').innerHTML=['Protein', 'Carbs','Fat'].map((n,i)=>{let v=[prot,carb,fat][i],t=Number([p.proteinTarget,p.carbTarget,p.fatTarget][i])||0;return `<div style="margin:9px 0"><div class="row"><span>${n}</span><b>${v} / ${t||'—'} g</b></div><div class="macrobar"><i style="width:${t?Math.min(100,v/t*100):0}%"></i></div></div>`}).join('')+macroSplit(prot,carb,fat);
- document.getElementById('foodDate').textContent=new Date().toLocaleDateString();
- document.getElementById('foodCal').textContent=Math.round(cal);document.getElementById('foodP').textContent=prot+' g';document.getElementById('foodCF').textContent=carb+' / '+fat+' g';
- document.getElementById('foodHistory').innerHTML=foods.length?foods.slice().reverse().map(x=>`<div class="item"><div class="row"><b>${esc(x.name)}</b><span>${x.calories} kcal</span></div><div class="muted">${x.protein}g protein · ${x.carbs}g carbs · ${x.fat}g fat</div><div class="row" style="justify-content:flex-end;margin-top:7px"><button class="secondary small" onclick="editFood('${x.id}')">Edit</button><button class="danger small" onclick="deleteFood('${x.id}')">Delete</button><button class="secondary small" onclick="favoriteFood('${x.id}')">☆ Favorite</button></div></div>`).join(''):'No food logged today.';
- document.getElementById('activityHistory').innerHTML=db.activities.length?db.activities.slice().reverse().slice(0,30).map(x=>activityHTML(x)+`<div class="row" style="justify-content:flex-end;margin-top:-8px;margin-bottom:8px"><button class="secondary small" onclick="editActivity('${x.id}')">Edit</button><button class="danger small" onclick="deleteActivity('${x.id}')">Delete</button></div>`).join(''):'No activities logged yet.';
+ const viewFoodDate=selectedFoodDate(), viewFoods=db.foods.filter(x=>x.date===viewFoodDate), viewCal=sum(viewFoods,'calories'), viewProt=sum(viewFoods,'protein'), viewCarb=sum(viewFoods,'carbs'), viewFat=sum(viewFoods,'fat');
+ document.getElementById('foodDate').textContent=new Date(viewFoodDate+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+ document.getElementById('foodCal').textContent=Math.round(viewCal);document.getElementById('foodP').textContent=viewProt+' g';document.getElementById('foodCF').textContent=viewCarb+' / '+viewFat+' g';
+ document.getElementById('foodHistory').innerHTML=viewFoods.length?viewFoods.slice().reverse().map(x=>`<div class="item"><div class="row"><b>${esc(x.name)}</b><span>${x.calories} kcal</span></div><div class="muted">${x.protein}g protein · ${x.carbs}g carbs · ${x.fat}g fat</div><div class="row" style="justify-content:flex-end;margin-top:7px"><button class="secondary small" onclick="editFood('${x.id}')">Edit</button><button class="danger small" onclick="deleteFood('${x.id}')">Delete</button><button class="secondary small" onclick="favoriteFood('${x.id}')">☆ Favorite</button></div></div>`).join(''):'No food logged for this date yet.';
+ const viewActivityDate=selectedActivityDate(), viewActs=db.activities.filter(x=>x.date===viewActivityDate);
+ document.getElementById('activityHistory').innerHTML=viewActs.length?viewActs.slice().reverse().map(x=>activityHTML(x)+`<div class="row" style="justify-content:flex-end;margin-top:-8px;margin-bottom:8px"><button class="secondary small" onclick="editActivity('${x.id}')">Edit</button><button class="danger small" onclick="deleteActivity('${x.id}')">Delete</button></div>`).join(''):'No activities logged for this date yet.';
  document.getElementById('recent').innerHTML=[...db.activities.map(x=>({...x,kind:'activity'})),...db.lifts.map(x=>({...x,kind:'lift'}))].sort((a,b)=>b.created-a.created).slice(0,4).map(x=>`<div class="item"><b>${esc(x.kind==='lift'?x.name:x.type)}</b><div class="muted">${x.date} · ${x.kind==='lift'?`${x.weight} lb × ${x.reps} × ${x.sets}`:`${x.duration} min`}</div></div>`).join('')||'Nothing logged yet.';
  document.getElementById('liftHistory').innerHTML=db.lifts.length?db.lifts.slice().reverse().slice(0,25).map(liftHTML).join(''):'No lifts logged yet.';
  document.getElementById('weightHistory').innerHTML=db.weights.length?db.weights.slice().reverse().map(w=>`<div class="item row"><span>${w.date}</span><b>${w.weight} lb</b></div>`).join(''):'No weigh-ins yet.';
@@ -179,7 +185,7 @@ function render(){
  document.getElementById('records').innerHTML=Object.keys(best).length?Object.values(best).map(x=>`<div class="item row"><span>${esc(x.name)}</span><b>${x.weight} lb × ${x.reps}</b></div>`).join(''):'Log lifts to build your history.';
  document.getElementById('summary').innerHTML=`${db.lifts.length} lifting entries · ${db.activities.length} activities · ${db.foods.length} food entries recorded.`;
  const last7=db.activities.filter(x=>x.date>=weekAgo()),climbs=last7.filter(x=>['Rock climbing','Bouldering'].includes(x.type));document.getElementById('activityStats').innerHTML=`<div class="item">Last 7 days: <b>${last7.length}</b> activities · <b>${climbs.length}</b> climbing sessions · <b>${sum(last7,'burn')}</b> estimated activity kcal</div>`;
- document.getElementById('mealIdeas').innerHTML=mealSuggestions(p,cal,prot,carb,fat);
+ document.getElementById('mealIdeas').innerHTML=mealSuggestions(p,viewCal,viewProt,viewCarb,viewFat);
  const qf=document.getElementById('quickFood');if(qf)qf.innerHTML=FOOD_DB.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join('');populateFavoriteMeals();
  updateEstimate();fillProfile();populateExerciseSelect();
 }
@@ -198,9 +204,53 @@ function renderWeeklyStars(){
 function liftHTML(x){return `<div class="item"><div class="row"><b>${esc(x.name)}</b><span>${x.weight} lb</span></div><div class="muted">${x.date} · ${x.sets} sets × ${x.reps} reps${x.rpe?' · RPE '+x.rpe:''}${x.notes?' · '+esc(x.notes):''}</div></div>`}
 function activityHTML(x){return `<div class="item"><div class="row"><b>${esc(x.type)}</b><span>${x.duration} min · ~${x.burn||0} kcal</span></div><div class="muted">${x.date}${x.distance?' · '+x.distance+' mi':''}${x.elevation?' · '+x.elevation+' ft gain':''}${x.grade?' · '+esc(x.grade):''}${x.effort?' · '+x.effort:''}${x.notes?' · '+esc(x.notes):''}</div></div>`}
 function macroSplit(p,c,f){let parts=[p*4,c*4,f*9],total=parts.reduce((a,b)=>a+b,0);if(!total)return '<p class="muted">Log food to see your macro calorie split.</p>';let labels=['Protein','Carbs','Fat'],colors=['#315c48','#d69a55','#7895b1'];return `<div style="margin-top:14px"><b>Today's macro split (by calories)</b><div class="row" style="height:12px;margin:8px 0;border-radius:10px;overflow:hidden;gap:2px">${parts.map((v,i)=>`<div style="background:${colors[i]};width:${v/total*100}%"></div>`).join('')}</div><div class="row">${labels.map((n,i)=>`<span class="muted">${n} ${Math.round(parts[i]/total*100)}%</span>`).join('')}</div></div>`}
-function quickAddFood(){let f=FOOD_DB[Number(document.getElementById('quickFood').value)];if(!f)return;db.foods.push({id:crypto.randomUUID(),name:f[0],calories:f[1],protein:f[2],carbs:f[3],fat:f[4],date:today()});save();}
+function quickAddFood(){let f=FOOD_DB[Number(document.getElementById('quickFood').value)];if(!f)return;db.foods.push({id:crypto.randomUUID(),name:f[0],calories:f[1],protein:f[2],carbs:f[3],fat:f[4],date:document.getElementById('foodLogDate').value||today(),created:Date.now()});save();}
 
-function mealSuggestions(p,cal,prot,carb,fat){let rem=Math.max(0,(Number(p.proteinTarget)||120)-prot),remCal=Math.max(0,(Number(p.calorieTarget)||2200)-cal),remCarb=Math.max(0,(Number(p.carbTarget)||220)-carb),remFat=Math.max(0,(Number(p.fatTarget)||65)-fat);let ideas=[['Greek yogurt bowl','Greek yogurt, berries and nuts',300,25,30,8],['Chicken & rice bowl','Chicken, rice, roasted vegetables',500,42,55,12],['Tofu edamame stir-fry','Tofu, edamame, vegetables and rice',520,32,62,17],['Egg and cottage cheese wrap','Eggs, cottage cheese, spinach in a tortilla',390,31,35,14],['Tuna and white bean salad','Tuna, white beans, greens and toast',430,38,42,10]];return `<p class="muted">Remaining targets: ~${Math.round(remCal)} kcal · ${Math.round(rem)}g protein · ${Math.round(remCarb)}g carbs · ${Math.round(remFat)}g fat. Meal values are estimates; verify portions and labels.</p>`+ideas.sort((a,b)=>Math.abs(a[3]-Math.min(rem,45))+Math.abs(a[2]-Math.min(remCal,500))/30-Math.abs(b[3]-Math.min(rem,45))-Math.abs(b[2]-Math.min(remCal,500))/30).slice(0,3).map(x=>`<div class="item"><b>${x[0]}</b><div class="muted">${x[1]}</div><div class="muted">Approx. ${x[2]} kcal · ${x[3]}g protein · ${x[4]}g carbs · ${x[5]}g fat</div></div>`).join('')}
+const MEAL_IDEAS=[
+ ['Breakfast','Egg, cottage cheese & spinach scramble','Eggs, cottage cheese, spinach, whole-wheat toast',390,32,34,14],
+ ['Breakfast','Greek yogurt overnight oats','Greek yogurt, oats, frozen berries',390,30,52,7],
+ ['Breakfast','Savory breakfast burrito','Eggs, black beans, salsa, tortilla, a little cheese',420,29,45,13],
+ ['Breakfast','Cottage cheese toast plate','Cottage cheese, whole-grain toast, tomato, eggs',370,30,34,12],
+ ['Breakfast','Protein oatmeal','Oats, milk, whey or Greek yogurt, berries',400,32,52,8],
+ ['Breakfast','Tofu breakfast hash','Tofu, potato, peppers, onions',410,27,45,14],
+ ['Breakfast','Smoked salmon egg toast','Eggs, smoked salmon, toast, tomato',390,30,32,15],
+ ['Breakfast','Breakfast quesadilla','Egg whites, one egg, beans, tortilla, salsa',380,29,39,11],
+ ['Lunch','Chicken burrito bowl','Chicken, rice, black beans, cabbage, salsa',520,45,58,11],
+ ['Lunch','Tuna white-bean salad','Canned tuna, white beans, greens, lemon, toast',440,42,48,8],
+ ['Lunch','Turkey hummus wrap','Turkey, hummus, whole-wheat wrap, crunchy veg',430,38,43,11],
+ ['Lunch','Edamame tofu grain bowl','Tofu, edamame, rice, frozen vegetables, soy sauce',520,34,62,16],
+ ['Lunch','Cottage cheese loaded potato','Baked potato, cottage cheese, broccoli, cheddar',430,31,55,9],
+ ['Lunch','Chicken chickpea salad','Chicken, chickpeas, greens, cucumber, yogurt dressing',470,46,38,12],
+ ['Lunch','Lentil & egg power bowl','Lentils, boiled eggs, spinach, yogurt sauce',450,29,48,14],
+ ['Lunch','Bean and cheese quesadilla','Black beans, reduced-fat cheese, tortilla, salsa',420,27,49,12],
+ ['Lunch','Sardine avocado toast','Sardines, whole-grain toast, avocado, tomato',430,29,38,18],
+ ['Lunch','Greek chicken pita','Chicken, Greek yogurt tzatziki, pita, cucumber',460,42,45,10],
+ ['Lunch','Turkey chili leftovers','Lean turkey, beans, tomatoes, peppers',440,39,43,11],
+ ['Lunch','Egg salad protein sandwich','Eggs, Greek yogurt, whole-grain bread, greens',400,27,38,14],
+ ['Dinner','Turkey bean chili','Lean ground turkey, beans, tomatoes, spices',500,43,48,13],
+ ['Dinner','Sheet-pan chicken & vegetables','Chicken thighs or breast, potatoes, seasonal veg',510,43,48,15],
+ ['Dinner','Tofu peanut stir-fry','Tofu, mixed vegetables, rice, measured peanut sauce',540,31,62,19],
+ ['Dinner','Lentil bolognese','Lentils, tomato sauce, pasta, parmesan',510,29,72,11],
+ ['Dinner','Salmon rice bowl','Salmon, rice, cucumber, edamame, soy sauce',560,39,58,18],
+ ['Dinner','Chicken fajita plates','Chicken, peppers, onions, beans, tortillas',520,47,51,13],
+ ['Dinner','Beef & bean taco skillet','Lean ground beef, beans, tomatoes, rice',540,42,56,16],
+ ['Dinner','Egg roll in a bowl','Lean ground turkey, cabbage, carrots, rice',470,39,48,13],
+ ['Dinner','Baked potato with turkey & cottage cheese','Potato, lean turkey, cottage cheese, broccoli',500,43,59,9],
+ ['Dinner','Shrimp tomato pasta','Shrimp, pasta, canned tomatoes, spinach',490,39,63,8],
+ ['Dinner','Chicken lentil curry','Chicken, lentils, light coconut milk, rice',550,44,60,13],
+ ['Dinner','Black bean sweet potato bowls','Black beans, sweet potato, Greek yogurt, greens',470,25,72,8],
+ ['Dinner','Pork tenderloin & potatoes','Pork tenderloin, roasted potatoes, green beans',510,44,52,13],
+ ['Dinner','Tuna melt & side salad','Canned tuna, whole-grain bread, cheese, greens',440,39,38,13],
+ ['Snack','Cottage cheese & pineapple','Cottage cheese, pineapple',190,22,20,3],
+ ['Snack','Greek yogurt and berries','Plain Greek yogurt, frozen berries',160,19,18,0],
+ ['Snack','Roasted edamame','Edamame, seasoning',190,18,14,8],
+ ['Snack','Eggs and fruit','Two boiled eggs, seasonal fruit',235,13,22,10],
+ ['Snack','Tuna cucumber boats','Tuna mixed with Greek yogurt, cucumber',160,27,5,3],
+ ['Snack','Milk and peanut butter toast','Milk, toast, measured peanut butter',290,15,32,12]
+];
+function mealSuggestions(p,cal,prot,carb,fat){let rem=Math.max(0,(Number(p.proteinTarget)||120)-prot),remCal=Math.max(0,(Number(p.calorieTarget)||2200)-cal);let groups=['Lunch','Dinner','Breakfast','Snack'];return `<p class="muted">Affordable, protein-forward ideas using common grocery staples. Approximate portions and macros; prices vary by location and store. Remaining today: ~${Math.round(remCal)} kcal · ${Math.round(rem)}g protein.</p>`+groups.map(group=>`<div class="meal-group"><h3>${group}</h3>`+MEAL_IDEAS.filter(x=>x[0]===group).map(x=>`<div class="item"><div class="row"><b>${x[1]}</b><span class="pill">${x[3]} kcal</span></div><div class="muted">${x[2]}</div><div class="muted">${x[4]}g protein · ${x[5]}g carbs · ${x[6]}g fat</div><button type="button" class="secondary smallbtn" onclick="useMealIdea(${MEAL_IDEAS.indexOf(x)})">Use this meal</button></div>`).join('')+'</div>').join('')}
+
+function useMealIdea(i){const x=MEAL_IDEAS[i];if(!x)return;document.getElementById('foodName').value=x[1];document.getElementById('foodCalories').value=x[3];document.getElementById('foodProtein').value=x[4];document.getElementById('foodCarbs').value=x[5];document.getElementById('foodFat').value=x[6];document.getElementById('foodLogDate').value=selectedFoodDate();document.getElementById('foodForm').scrollIntoView({behavior:'smooth',block:'center'});showToast('Meal idea added to the food form. Check portions, then save.');}
 function fillProfile(){let ids=['profileName','age','sex','height','bodyWeight','goal','calorieTarget','proteinTarget','carbTarget','fatTarget','fiberTarget','preferences'];ids.forEach(id=>{let el=document.getElementById(id);if(el&&document.activeElement!==el&&pval(id)!==undefined)el.value=pval(id)})}
 function greeting(){const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
 function populateExerciseSelect(){const el=document.getElementById('liftExercise');if(!el)return;const current=el.value;const names=[...new Set([...EXERCISE_LIBRARY,...db.lifts.map(x=>x.name).filter(Boolean)])].sort((a,b)=>a.localeCompare(b));el.innerHTML='<option value="">Choose an exercise…</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');if(names.includes(current))el.value=current;}
@@ -242,8 +292,8 @@ function makeWeek(){let recent=db.activities.filter(x=>x.date>=weekAgo()),climbs
 document.getElementById('liftExercise').addEventListener('change',e=>{if(e.target.value){document.getElementById('liftCustomName').value='';selectLiftExercise(e.target.value);}});
 document.getElementById('workout').addEventListener('click',e=>{const use=e.target.closest('[data-use-exercise]'),swap=e.target.closest('[data-swap-index]'),remove=e.target.closest('[data-remove-index]');if(use){selectLiftExercise(use.dataset.useExercise,use.dataset.useWeight,use.dataset.useReps,use.dataset.useSets);showToast(`${use.dataset.useExercise} loaded into your lift log.`);document.getElementById('liftForm').scrollIntoView({behavior:'smooth',block:'center'});}else if(swap)swapWorkoutExercise(Number(swap.dataset.swapIndex));else if(remove)removeWorkoutExercise(Number(remove.dataset.removeIndex));});
 document.getElementById('liftForm').addEventListener('submit',e=>{e.preventDefault();const name=(document.getElementById('liftCustomName').value.trim()||document.getElementById('liftExercise').value).trim();if(!name){showToast('Choose an exercise or enter a custom name.');return;}db.lifts.push({id:crypto.randomUUID(),name,weight:+liftWeight.value,reps:+liftReps.value,sets:+liftSets.value,rpe:liftRpe.value,notes:liftNotes.value,date:today(),created:Date.now()});e.target.reset();liftSets.value=3;save();showToast(`${name} saved successfully.`);});
-document.getElementById('activityForm').addEventListener('submit',e=>{e.preventDefault();let item={id:crypto.randomUUID(),type:activityType.value,duration:+activityDuration.value,distance:+activityDistance.value||0,elevation:+activityElevation.value||0,grade:activityGrade.value,effort:activityEffort.value,notes:activityNotes.value,date:today(),created:Date.now()};item.burn=activityBurn(item);db.activities.push(item);e.target.reset();save();showToast(`Activity saved. Estimated exercise burn: ~${item.burn} kcal.`);});
-document.getElementById('foodForm').addEventListener('submit',e=>{e.preventDefault();db.foods.push({id:crypto.randomUUID(),name:foodName.value.trim(),calories:+foodCalories.value,protein:+foodProtein.value,carbs:+foodCarbs.value,fat:+foodFat.value,date:today()});e.target.reset();save();showToast('Food entry saved.');});
+document.getElementById('activityForm').addEventListener('submit',e=>{e.preventDefault();let item={id:crypto.randomUUID(),type:activityType.value,duration:+activityDuration.value,distance:+activityDistance.value||0,elevation:+activityElevation.value||0,grade:activityGrade.value,effort:activityEffort.value,notes:activityNotes.value,date:document.getElementById('activityLogDate').value||today(),created:Date.now()};item.burn=activityBurn(item);db.activities.push(item);e.target.reset();document.getElementById('activityLogDate').value=selectedActivityDate();save();showToast(`Activity saved. Estimated exercise burn: ~${item.burn} kcal.`);});
+document.getElementById('foodForm').addEventListener('submit',e=>{e.preventDefault();db.foods.push({id:crypto.randomUUID(),name:foodName.value.trim(),calories:+foodCalories.value,protein:+foodProtein.value,carbs:+foodCarbs.value,fat:+foodFat.value,date:document.getElementById('foodLogDate').value||today(),created:Date.now()});e.target.reset();document.getElementById('foodLogDate').value=selectedFoodDate();document.getElementById('favoriteMeal').value='';save();showToast('Food entry saved.');});
 document.getElementById('weightDate').value=today();
 document.getElementById('weightForm').addEventListener('submit',e=>{e.preventDefault();db.weights.push({weight:+weightValue.value,date:weightDate.value});save();showToast('Weigh-in saved.');});
 document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault();['profileName','age','sex','height','bodyWeight','goal','calorieTarget','proteinTarget','carbTarget','fatTarget','fiberTarget','preferences'].forEach(id=>db.profile[id]=document.getElementById(id).value);save();showToast('Profile saved successfully on this iPhone.');});
@@ -252,12 +302,15 @@ function populateFavoriteMeals(){const el=document.getElementById('favoriteMeal'
 function selectFavoriteMeal(){const f=db.favoriteMeals[Number(document.getElementById('favoriteMeal').value)];if(!f)return;foodName.value=f.name;foodCalories.value=f.calories;foodProtein.value=f.protein;foodCarbs.value=f.carbs;foodFat.value=f.fat;}
 function saveCurrentFavorite(){const f={name:foodName.value.trim(),calories:+foodCalories.value,protein:+foodProtein.value,carbs:+foodCarbs.value,fat:+foodFat.value};if(!f.name||!Number.isFinite(f.calories)){showToast('Enter a meal and its macros first.');return;}const old=db.favoriteMeals.findIndex(x=>x.name.toLowerCase()===f.name.toLowerCase());if(old>=0)db.favoriteMeals[old]=f;else db.favoriteMeals.push(f);save();populateFavoriteMeals();showToast('Favorite meal saved.');}
 function favoriteFood(id){const x=db.foods.find(x=>x.id===id);if(!x)return;const f={name:x.name,calories:x.calories,protein:x.protein,carbs:x.carbs,fat:x.fat};const old=db.favoriteMeals.findIndex(y=>y.name.toLowerCase()===f.name.toLowerCase());if(old>=0)db.favoriteMeals[old]=f;else db.favoriteMeals.push(f);save();showToast('Favorite meal saved.');}
-function editFood(id){const x=db.foods.find(x=>x.id===id);if(!x||x.date!==today()){showToast('Only today’s food entries can be edited here.');return;}const name=prompt('Food / meal name:',x.name);if(name===null)return;const vals=['calories','protein','carbs','fat'].map(k=>prompt(`${k} (${k==='calories'?'kcal':'g'}):`,x[k]));if(vals.some(v=>v===null))return;const nums=vals.map(Number);if(nums.some(n=>!Number.isFinite(n)||n<0)){showToast('Please enter valid non-negative numbers.');return;}Object.assign(x,{name:name.trim()||x.name,calories:nums[0],protein:nums[1],carbs:nums[2],fat:nums[3]});save();showToast('Food entry updated.');}
-function deleteFood(id){const x=db.foods.find(x=>x.id===id);if(!x||x.date!==today())return;if(confirm(`Delete ${x.name} from today’s food log?`)){db.foods=db.foods.filter(y=>y.id!==id);save();showToast('Food entry deleted.');}}
-function editActivity(id){const x=db.activities.find(x=>x.id===id);if(!x||x.date!==today()){showToast('Only today’s activities can be edited here.');return;}const type=prompt('Activity type:',x.type);if(type===null)return;const duration=prompt('Duration in minutes:',x.duration);if(duration===null)return;const effort=prompt('Effort (easy, moderate, hard):',x.effort||'moderate');if(effort===null)return;const notes=prompt('Notes:',x.notes||'');if(notes===null)return;if(!Number.isFinite(+duration)||+duration<=0){showToast('Enter a valid duration.');return;}Object.assign(x,{type,duration:+duration,effort:['easy','moderate','hard'].includes(effort.toLowerCase())?effort.toLowerCase():'moderate',notes});x.burn=activityBurn(x);save();showToast('Activity updated.');}
-function deleteActivity(id){const x=db.activities.find(x=>x.id===id);if(!x||x.date!==today())return;if(confirm(`Delete today’s ${x.type} activity?`)){db.activities=db.activities.filter(y=>y.id!==id);save();showToast('Activity deleted.');}}
+function editFood(id){const x=db.foods.find(x=>x.id===id);if(!x){showToast('Food entry not found.');return;}const name=prompt('Food / meal name:',x.name);if(name===null)return;const vals=['calories','protein','carbs','fat'].map(k=>prompt(`${k} (${k==='calories'?'kcal':'g'}):`,x[k]));if(vals.some(v=>v===null))return;const nums=vals.map(Number);if(nums.some(n=>!Number.isFinite(n)||n<0)){showToast('Please enter valid non-negative numbers.');return;}const date=prompt('Log date (YYYY-MM-DD):',x.date||today());if(date===null)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){showToast('Enter the date as YYYY-MM-DD.');return;}Object.assign(x,{name:name.trim()||x.name,calories:nums[0],protein:nums[1],carbs:nums[2],fat:nums[3],date});document.getElementById('foodHistoryDate').value=date;document.getElementById('foodLogDate').value=date;save();showToast('Food entry updated.');}
+function deleteFood(id){const x=db.foods.find(x=>x.id===id);if(!x)return;if(confirm(`Delete ${x.name} from ${x.date}’s food log?`)){db.foods=db.foods.filter(y=>y.id!==id);save();showToast('Food entry deleted.');}}
+function editActivity(id){const x=db.activities.find(x=>x.id===id);if(!x){showToast('Activity not found.');return;}const type=prompt('Activity type:',x.type);if(type===null)return;const duration=prompt('Duration in minutes:',x.duration);if(duration===null)return;const effort=prompt('Effort (easy, moderate, hard):',x.effort||'moderate');if(effort===null)return;const distance=prompt('Distance in miles (optional):',x.distance||'');if(distance===null)return;const elevation=prompt('Elevation gain in feet (optional):',x.elevation||'');if(elevation===null)return;const grade=prompt('Grade / route count (optional):',x.grade||'');if(grade===null)return;const notes=prompt('Notes:',x.notes||'');if(notes===null)return;if(!Number.isFinite(+duration)||+duration<=0){showToast('Enter a valid duration.');return;}const date=prompt('Activity date (YYYY-MM-DD):',x.date||today());if(date===null)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){showToast('Enter the date as YYYY-MM-DD.');return;}Object.assign(x,{date,type,duration:+duration,distance:Number(distance)||0,elevation:Number(elevation)||0,grade,effort:['easy','moderate','hard'].includes(effort.toLowerCase())?effort.toLowerCase():'moderate',notes});x.burn=activityBurn(x);document.getElementById('activityHistoryDate').value=date;document.getElementById('activityLogDate').value=date;save();showToast('Activity updated.');}
+function deleteActivity(id){const x=db.activities.find(x=>x.id===id);if(!x)return;if(confirm(`Delete ${x.type} activity from ${x.date}?`)){db.activities=db.activities.filter(y=>y.id!==id);save();showToast('Activity deleted.');}}
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fitcompass-data.json';a.click();URL.revokeObjectURL(a.href)}
 function clearData(){if(confirm('Erase all FitCompass data stored in this browser? This cannot be undone.')){localStorage.removeItem(KEY);db=structuredClone(blank);render();}}
+['foodLogDate','foodHistoryDate','activityLogDate','activityHistoryDate'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=today();});
+document.getElementById('foodHistoryDate').addEventListener('change',()=>{document.getElementById('foodLogDate').value=selectedFoodDate();render();});
+document.getElementById('activityHistoryDate').addEventListener('change',()=>{document.getElementById('activityLogDate').value=selectedActivityDate();render();});
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 render();
 </script>
